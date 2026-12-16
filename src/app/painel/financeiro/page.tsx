@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowDownCircle, ArrowUpCircle, Landmark, Plus, Wallet } from "lucide-react";
 import { alterar, useBanco } from "@/lib/db";
 import { dataISO, formatarDinheiro, novoId } from "@/lib/datas";
+import { resumoFinanceiro } from "@/lib/financeiro";
 import { Botao, CabecalhoPagina, Campo, Carregando, Cartao, Etiqueta, Vazio, avisar, estiloInput } from "@/components/ui";
 import type { MovimentoFinanceiro, TipoMovimentoFinanceiro } from "@/lib/tipos";
 
@@ -21,12 +22,12 @@ export default function Financeiro() {
   const [erro, setErro] = useState("");
 
   const movimentos = useMemo(() => db?.movimentosFinanceiros ?? [], [db]);
-  const cobrancas = db?.cobrancas ?? [];
-  const recebido = cobrancas.filter((c) => c.status === "pago").reduce((s, c) => s + c.valorCentavos, 0) + movimentos.filter((m) => m.tipo === "receita" && m.status === "realizado").reduce((s, m) => s + m.valorCentavos, 0);
-  const inadimplente = cobrancas.filter((c) => c.status === "atrasado").reduce((s, c) => s + c.valorCentavos, 0);
-  const despesas = movimentos.filter((m) => m.tipo === "despesa" && m.status !== "cancelado").reduce((s, m) => s + m.valorCentavos, 0);
-  const resultado = recebido - despesas;
-  const porCategoria = useMemo(() => [...new Set(movimentos.map((m) => m.categoria))].map((nome) => ({ nome, total: movimentos.filter((m) => m.categoria === nome && m.status !== "cancelado").reduce((s, m) => s + (m.tipo === "despesa" ? -m.valorCentavos : m.valorCentavos), 0) })), [movimentos]);
+  const resumo = useMemo(() => db ? resumoFinanceiro(db) : null, [db]);
+  const recebido = resumo?.recebido ?? 0;
+  const inadimplente = resumo?.vencido ?? 0;
+  const despesas = (resumo?.despesasPrevistas ?? 0) + (resumo?.despesasRealizadas ?? 0);
+  const resultado = resumo?.resultado ?? 0;
+  const porCategoria = useMemo(() => [...new Set((resumo?.movimentos ?? []).map((m) => m.categoria))].map((nome) => ({ nome, total: (resumo?.movimentos ?? []).filter((m) => m.categoria === nome && m.status !== "cancelado").reduce((s, m) => s + (m.tipo === "despesa" ? -m.valorCentavos : m.valorCentavos), 0) })), [resumo]);
 
   if (!db) return <Carregando />;
 

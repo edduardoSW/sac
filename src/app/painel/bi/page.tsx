@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { BarChart3, CheckCircle2, Users, Wallet } from "lucide-react";
 import { useBanco } from "@/lib/db";
 import { formatarDinheiro } from "@/lib/datas";
+import { resumoFinanceiro } from "@/lib/financeiro";
 import { CabecalhoPagina, Carregando, Cartao, Etiqueta, Vazio } from "@/components/ui";
 
 export default function BusinessIntelligence() {
@@ -11,8 +12,9 @@ export default function BusinessIntelligence() {
   const dados = useMemo(() => {
     if (!db) return null;
     const ativos = db.alunos.filter((a) => a.status === "ativo");
-    const pagos = db.cobrancas.filter((c) => c.status === "pago");
-    const emAtraso = db.cobrancas.filter((c) => c.status === "atrasado");
+    const financeiro = resumoFinanceiro(db);
+    const pagos = financeiro.cobrancas.filter((c) => c.statusCalculado === "pago");
+    const emAtraso = financeiro.cobrancas.filter((c) => c.statusCalculado === "atrasado");
     const leads = db.leads ?? [];
     const ganhos = leads.filter((l) => l.etapa === "ganho");
     const receitaRecorrente = ativos.reduce((s, aluno) => s + (db.planos.find((p) => p.id === aluno.planoId)?.valorCentavos ?? 0), 0);

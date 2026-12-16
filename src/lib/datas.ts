@@ -27,7 +27,9 @@ export function formatarDinheiro(centavos: number): string {
 }
 
 export function idade(nascimento: string, hoje = new Date()): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(nascimento)) return 0;
   const n = new Date(nascimento + "T12:00:00");
+  if (Number.isNaN(n.getTime())) return 0;
   let i = hoje.getFullYear() - n.getFullYear();
   const m = hoje.getMonth() - n.getMonth();
   if (m < 0 || (m === 0 && hoje.getDate() < n.getDate())) i--;

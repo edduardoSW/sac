@@ -27,6 +27,7 @@ export default function CRM() {
   const [telefone, setTelefone] = useState("");
   const [origem, setOrigem] = useState<OrigemLead>("site");
   const [planoId, setPlanoId] = useState("");
+  const [nascimento, setNascimento] = useState("");
   const [convertendo, setConvertendo] = useState<string | null>(null);
   const [interacao, setInteracao] = useState<Record<string, string>>({});
 
@@ -69,12 +70,14 @@ export default function CRM() {
     const plano = banco.planos.find((item) => item.id === planoId);
     if (!plano) return;
     const agora = new Date().toISOString();
-    const aluno = { id: novoId(), nome: lead.nome, email: lead.email ?? "", telefone: lead.telefone ?? "", nascimento: "", objetivo: "saude" as const, planoId, matriculadoEm: agora, status: "ativo" as const, origem: "direto" as const };
+    const dataNascimento = nascimento || (typeof window !== "undefined" ? window.prompt("Informe a data de nascimento (AAAA-MM-DD)") ?? "" : "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dataNascimento)) { avisar("Informe uma data de nascimento válida para concluir a matrícula"); return; }
+    const aluno = { id: novoId(), nome: lead.nome, email: lead.email ?? "", telefone: lead.telefone ?? "", nascimento: dataNascimento, objetivo: "saude" as const, planoId, matriculadoEm: agora, status: "ativo" as const, origem: "direto" as const };
     const cobranca = { id: novoId(), alunoId: aluno.id, valorCentavos: plano.valorCentavos, vencimento: dataISO(new Date()), status: "pendente" as const };
     const resultado = prepararConversaoLead(banco, lead.id, aluno, cobranca, agora, novoId());
     if ("erro" in resultado) { avisar(resultado.erro); return; }
     await alterar((atual) => ({ ...atual, alunos: [...atual.alunos, resultado.aluno], cobrancas: [...atual.cobrancas, resultado.cobranca!], leads: (atual.leads ?? []).map((item) => item.id === lead.id ? resultado.lead : item), interacoesComerciais: [...(atual.interacoesComerciais ?? []), resultado.interacao] }));
-    setConvertendo(null); avisar("Lead convertido e primeira cobrança criada");
+    setConvertendo(null); setNascimento(""); avisar("Lead convertido e primeira cobrança criada");
   }
 
   return <main className="w-full px-4 py-8 sm:px-6 lg:px-10">
