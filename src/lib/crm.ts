@@ -1,5 +1,7 @@
 import type { Aluno, BancoDados, Cobranca, InteracaoComercial, Lead, TarefaComercial } from "./tipos";
 
+const DIAS_SEM_MOVIMENTACAO = 7;
+
 export function emailNormalizado(email?: string) {
   return email?.trim().toLocaleLowerCase("pt-BR") || "";
 }
@@ -41,4 +43,22 @@ export function prepararConversaoLead(db: BancoDados, leadId: string, aluno: Alu
 
 export function tarefasAbertasDoLead(db: BancoDados, leadId: string): TarefaComercial[] {
   return (db.tarefasComerciais ?? []).filter((tarefa) => tarefa.leadId === leadId && tarefa.status === "aberta");
+}
+
+/** Pontuação explicável para ordenar a atenção comercial; não substitui decisão humana. */
+export function pontuacaoLead(lead: Lead, agora = new Date()): number {
+  let pontos = 0;
+  if (lead.email) pontos += 15;
+  if (lead.telefone) pontos += 15;
+  pontos += { novo: 10, contato: 20, experimental: 35, proposta: 45, ganho: 0, perdido: 0 }[lead.etapa];
+  if (lead.proximoContatoEm) {
+    const data = new Date(`${lead.proximoContatoEm}T00:00:00`);
+    if (!Number.isNaN(data.valueOf()) && data <= agora) pontos += 20;
+  }
+  return Math.min(100, pontos);
+}
+
+export function leadsSemMovimentacao(leads: Lead[], agora = new Date(), dias = DIAS_SEM_MOVIMENTACAO): Lead[] {
+  const limite = agora.getTime() - dias * 24 * 60 * 60 * 1000;
+  return leads.filter((lead) => !["ganho", "perdido"].includes(lead.etapa) && new Date(lead.atualizadoEm).getTime() < limite);
 }
