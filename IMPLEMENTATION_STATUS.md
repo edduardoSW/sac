@@ -37,6 +37,7 @@ Os testes, lint e build devem ser executados antes do pull request. A aplicaçã
 ## Pendências reais
 
 - Publicar esta branch na Vercel e repetir os testes de navegador pós-deploy.
+- O preview da Vercel responde, mas o acesso demo fica corretamente desabilitado quando o preview recebe credenciais Supabase; nesse caso ele deve ser testado com conta real de teste, não com localStorage. A demo pública continua condicionada a `NEXT_PUBLIC_SAC_DEMO=true` e ausência de Supabase.
 - Criar rotas e persistência completas para Marketing/Automações e SAC 360°.
 - Completar edição de responsáveis, motivos de perda, follow-ups e propostas na interface do CRM.
 - Validar RLS entre academias em projeto Supabase com dados sintéticos.
