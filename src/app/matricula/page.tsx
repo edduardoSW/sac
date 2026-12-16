@@ -159,8 +159,9 @@ export default function Matricula() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-32 pt-8 sm:pb-12">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Matrícula</h1>
+    <main className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:pb-12 sm:pt-8">
+      <div className="mb-6 flex items-center justify-between gap-3"><Link href="/" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-zinc-300 bg-white px-3.5 text-sm font-semibold text-zinc-700 transition hover:border-marca-500 hover:text-marca-700">← Voltar para o início</Link><span className="hidden text-xs font-semibold uppercase tracking-[.16em] text-zinc-400 sm:block">Matrícula digital</span></div>
+      <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Matrícula</h1>
       <p className="mt-1 text-zinc-500">{db.academia.nome} · leva cerca de 3 minutos</p>
 
       <ol className="mt-6 flex items-center gap-2" aria-label="Etapas">
