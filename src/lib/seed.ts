@@ -150,6 +150,19 @@ export function criarBancoDemo(hoje = new Date()): BancoDados {
     alunoId: a.id, data: a.matriculadoEm, respostas: { osseo: a.id === "a4" }, lesoes: a.id === "a4" ? "Dor no joelho direito" : "", medicamentos: "", observacoes: "",
   }));
 
+  const movimentosFinanceiros = [
+    { id: "mf-receita-1", tipo: "receita" as const, descricao: "Mensalidades recebidas", categoria: "Mensalidades", centroCusto: "Operação", valorCentavos: 428700, competencia: dataISO(hoje), vencimento: dataISO(hoje), status: "realizado" as const, recorrente: true },
+    { id: "mf-receita-2", tipo: "receita" as const, descricao: "Vendas da loja", categoria: "Produtos", centroCusto: "Operação", valorCentavos: 63250, competencia: dataISO(hoje), vencimento: dataISO(hoje), status: "realizado" as const },
+    { id: "mf-despesa-1", tipo: "despesa" as const, descricao: "Aluguel da unidade", categoria: "Ocupação", centroCusto: "Administrativo", valorCentavos: 185000, competencia: dataISO(hoje), vencimento: dataISO(hoje), status: "realizado" as const, recorrente: true },
+    { id: "mf-despesa-2", tipo: "despesa" as const, descricao: "Folha e prestadores", categoria: "Pessoas", centroCusto: "Operação", valorCentavos: 142000, competencia: dataISO(hoje), vencimento: dataISO(hoje), status: "previsto" as const, recorrente: true },
+  ];
+
+  const leads = [
+    { id: "lead-ana", nome: "Ana Martins", email: "ana.martins@exemplo.com", telefone: "5527999990101", origem: "instagram" as const, etapa: "proposta" as const, responsavelId: "p-rec", criadoEm: d(18), atualizadoEm: d(2), proximoContatoEm: dataISO(diasAtras(-2, hoje)), segmento: "hipertrofia", valorPrevistoCentavos: 17990, propostaStatus: "enviada" as const },
+    { id: "lead-bruno", nome: "Bruno Oliveira", email: "bruno.oliveira@exemplo.com", telefone: "5527999990102", origem: "indicacao" as const, etapa: "contato" as const, responsavelId: "p-dono", criadoEm: d(5), atualizadoEm: d(5), segmento: "saúde", valorPrevistoCentavos: 9990 },
+    { id: "lead-carla", nome: "Carla Mendes", email: "carla.mendes@exemplo.com", telefone: "5527999990103", origem: "ex_aluno" as const, etapa: "novo" as const, responsavelId: "p-rec", criadoEm: d(12), atualizadoEm: d(12), segmento: "reativação", valorPrevistoCentavos: 26990 },
+  ];
+
   // grade de aulas coletivas dos próximos 7 dias
   const horario = (emDias: number, hora: number, min = 0) => {
     const x = new Date(hoje);
@@ -181,7 +194,16 @@ export function criarBancoDemo(hoje = new Date()): BancoDados {
     academia: { nome: "Academia Demonstração" },
     profissionais, planos, alunos, anamneses,
     checkins: base.flatMap((b) => checkins(b.id, b.dias, b.origem && b.origem !== "direto" ? b.origem : "app")),
-    cobrancas, treinos, registrosCarga, avaliacoes, planosAlimentares, consultas,
+    cobrancas, movimentosFinanceiros, leads,
+    interacoesComerciais: [
+      { id: "int-ana-1", leadId: "lead-ana", data: d(3), autorId: "p-rec", canal: "whatsapp" as const, resumo: "Enviou proposta do plano Acompanhado." },
+      { id: "int-bruno-1", leadId: "lead-bruno", data: d(5), autorId: "p-dono", canal: "telefone" as const, resumo: "Pediu informações sobre horários." },
+    ],
+    tarefasComerciais: [
+      { id: "task-ana-1", leadId: "lead-ana", titulo: "Retornar sobre a proposta", venceEm: dataISO(diasAtras(-2, hoje)), responsavelId: "p-rec", status: "aberta" as const },
+      { id: "task-carla-1", leadId: "lead-carla", titulo: "Convidar para avaliação", venceEm: dataISO(diasAtras(-1, hoje)), responsavelId: "p-rec", status: "aberta" as const },
+    ],
+    treinos, registrosCarga, avaliacoes, planosAlimentares, consultas,
     contatos: [
       { id: novoId(), alunoId: "a2", data: d(23), responsavelId: "p-rec", resultado: "voltou" as const },
       { id: novoId(), alunoId: "a5", data: d(17), responsavelId: "p-dono", resultado: "contatado" as const },

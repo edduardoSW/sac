@@ -6,16 +6,17 @@
 import { useSyncExternalStore } from "react";
 import type { BancoDados } from "./tipos";
 import { definirPerfil } from "./db";
+import { demonstracaoPermitida } from "./modo";
 
 export type PapelSessao = "demo" | "admin" | "dono" | "recepcao" | "personal" | "nutricionista" | "fisioterapeuta" | "aluno";
 export type Sessao = { papel: PapelSessao; id?: string; nome: string; academiaId?: string; academiaNome?: string };
 
 /** Áreas que cada papel pode abrir. A primeira é para onde a pessoa vai ao entrar. */
 export const ACESSO: Record<PapelSessao, string[]> = {
-  demo: ["/painel/", "/painel/crm/", "/matricula/", "/recepcao/", "/personal/", "/nutricionista/", "/fisioterapia/", "/aluno/"],
+  demo: ["/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/matricula/", "/recepcao/", "/personal/", "/nutricionista/", "/fisioterapia/", "/aluno/"],
   admin: ["/admin/"],
-  dono: ["/painel/", "/painel/crm/", "/recepcao/", "/matricula/"],
-  recepcao: ["/recepcao/", "/painel/", "/painel/crm/", "/matricula/"],
+  dono: ["/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/recepcao/", "/matricula/"],
+  recepcao: ["/recepcao/", "/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/matricula/"],
   personal: ["/personal/"],
   nutricionista: ["/nutricionista/"],
   fisioterapeuta: ["/fisioterapia/"],
@@ -34,7 +35,9 @@ export function podeAbrir(s: Sessao | null, caminho: string): boolean {
   const c = caminho.endsWith("/") ? caminho : caminho + "/";
   if (PUBLICAS.includes(c)) return true;
   if (!s) return false;
-  if (s.papel === "demo" && process.env.NODE_ENV === "production") return false;
+  // A sessão demo só é válida quando o build explicitamente a habilita.
+  // Isso mantém produção real protegida e permite o deploy público de demonstração.
+  if (s.papel === "demo" && !demonstracaoPermitida(false)) return false;
   return ACESSO[s.papel].some((a) => c.startsWith(a));
 }
 

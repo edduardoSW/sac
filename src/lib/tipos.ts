@@ -67,6 +67,21 @@ export type Cobranca = {
   metodo?: "pix" | "cartao" | "boleto";
 };
 
+export type TipoMovimentoFinanceiro = "receita" | "despesa";
+export type StatusMovimentoFinanceiro = "previsto" | "realizado" | "cancelado";
+export type MovimentoFinanceiro = {
+  id: string;
+  tipo: TipoMovimentoFinanceiro;
+  descricao: string;
+  categoria: string;
+  centroCusto: string;
+  valorCentavos: number;
+  competencia: string;
+  vencimento: string;
+  status: StatusMovimentoFinanceiro;
+  recorrente?: boolean;
+};
+
 export type ExercicioTreino = {
   exercicio: string;
   series: number;
@@ -232,6 +247,9 @@ export type Lead = {
   proximoContatoEm?: string;
   motivoPerda?: string;
   alunoId?: string;
+  segmento?: string;
+  valorPrevistoCentavos?: number;
+  propostaStatus?: "rascunho" | "enviada" | "aceita" | "recusada";
 };
 export type InteracaoComercial = {
   id: string;
@@ -259,6 +277,7 @@ export type BancoDados = {
   anamneses: Anamnese[];
   checkins: Checkin[];
   cobrancas: Cobranca[];
+  movimentosFinanceiros?: MovimentoFinanceiro[];
   treinos: Treino[];
   registrosCarga: RegistroCarga[];
   avaliacoes: AvaliacaoFisica[];
