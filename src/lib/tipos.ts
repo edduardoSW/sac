@@ -67,6 +67,21 @@ export type Cobranca = {
   metodo?: "pix" | "cartao" | "boleto";
 };
 
+export type TipoMovimentoFinanceiro = "receita" | "despesa";
+export type StatusMovimentoFinanceiro = "previsto" | "realizado" | "cancelado";
+export type MovimentoFinanceiro = {
+  id: string;
+  tipo: TipoMovimentoFinanceiro;
+  descricao: string;
+  categoria: string;
+  centroCusto: string;
+  valorCentavos: number;
+  competencia: string;
+  vencimento: string;
+  status: StatusMovimentoFinanceiro;
+  recorrente?: boolean;
+};
+
 export type ExercicioTreino = {
   exercicio: string;
   series: number;
@@ -232,6 +247,9 @@ export type Lead = {
   proximoContatoEm?: string;
   motivoPerda?: string;
   alunoId?: string;
+  segmento?: string;
+  valorPrevistoCentavos?: number;
+  propostaStatus?: "rascunho" | "enviada" | "aceita" | "recusada";
 };
 export type InteracaoComercial = {
   id: string;
@@ -250,6 +268,21 @@ export type TarefaComercial = {
   status: "aberta" | "concluida" | "cancelada";
 };
 
+export type CampanhaMarketing = {
+  id: string; nome: string; canal: "instagram" | "whatsapp" | "email" | "indicacao";
+  status: "rascunho" | "ativa" | "encerrada"; investimentoCentavos: number;
+  leadsGerados: number; conversoes: number; criadaEm: string;
+};
+export type Automacao = {
+  id: string; nome: string; gatilho: "lead_novo" | "cobranca_atrasada" | "aniversario" | "inatividade";
+  acao: "criar_tarefa" | "enviar_whatsapp" | "enviar_email"; ativa: boolean; ultimaExecucao?: string;
+};
+export type TicketAtendimento = {
+  id: string; assunto: string; solicitante: string; canal: "whatsapp" | "email" | "presencial";
+  prioridade: "baixa" | "media" | "alta"; status: "aberto" | "em_atendimento" | "resolvido";
+  responsavelId?: string; criadoEm: string; ultimaAtualizacao: string;
+};
+
 export type BancoDados = {
   versao: 1;
   academia: { nome: string };
@@ -259,6 +292,7 @@ export type BancoDados = {
   anamneses: Anamnese[];
   checkins: Checkin[];
   cobrancas: Cobranca[];
+  movimentosFinanceiros?: MovimentoFinanceiro[];
   treinos: Treino[];
   registrosCarga: RegistroCarga[];
   avaliacoes: AvaliacaoFisica[];
@@ -283,4 +317,7 @@ export type BancoDados = {
   leads?: Lead[];
   interacoesComerciais?: InteracaoComercial[];
   tarefasComerciais?: TarefaComercial[];
+  campanhasMarketing?: CampanhaMarketing[];
+  automacoes?: Automacao[];
+  ticketsAtendimento?: TicketAtendimento[];
 };

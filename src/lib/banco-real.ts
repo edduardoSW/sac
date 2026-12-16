@@ -14,7 +14,7 @@ import type {
   Acesso, Agendamento, AgendamentoCobertura, Aluno, Anamnese, Aula, AvaliacaoFisica, BancoDados, Checkin,
   Cobranca, ConsultaNutricional, ContatoRetencao, CoberturaPersonal, Credito, Encaminhamento, Exame,
   FeedbackTreino, Lembrete, Meta, Nota, PedidoCancelamento, Plano, PlanoAlimentar, Produto, Profissional,
-  RegistroCarga, Treino, Venda, Lead, InteracaoComercial, TarefaComercial,
+  RegistroCarga, Treino, Venda, Lead, InteracaoComercial, TarefaComercial, MovimentoFinanceiro,
 } from "./tipos";
 import { useSessao } from "./sessao";
 import { criarClienteNavegador } from "./supabase/client";
@@ -60,6 +60,10 @@ export const COLECOES: Colecao[] = [
   porId("cobrancas", (db, ac) => db.cobrancas.map((c) => ({
     id: c.id, academia_id: ac, aluno_id: c.alunoId, valor_centavos: c.valorCentavos, vencimento: dia(c.vencimento),
     status: c.status, pago_em: nulo(c.pagoEm), metodo: nulo(c.metodo),
+  }))),
+  porId("movimentos_financeiros", (db, ac) => (db.movimentosFinanceiros ?? []).map((m) => ({
+    id: m.id, academia_id: ac, tipo: m.tipo, descricao: m.descricao, categoria: m.categoria, centro_custo: m.centroCusto,
+    valor_centavos: m.valorCentavos, competencia: dia(m.competencia), vencimento: dia(m.vencimento), status: m.status, recorrente: Boolean(m.recorrente),
   }))),
   porId("lembretes_cobranca", (db, ac) => db.lembretes.map((l) => ({ id: l.id, academia_id: ac, cobranca_id: l.cobrancaId, etapa: l.etapa, enviado_em: l.data }))),
   porId("treinos", (db, ac) => db.treinos.map((t) => ({
@@ -142,7 +146,7 @@ export const COLECOES: Colecao[] = [
   porId("leads", (db, ac) => (db.leads ?? []).map((l) => ({
     id: l.id, academia_id: ac, nome: l.nome, email: nulo(l.email), telefone: nulo(l.telefone), origem: l.origem, etapa: l.etapa,
     responsavel_id: ref(l.responsavelId), criado_em: l.criadoEm, atualizado_em: l.atualizadoEm, proximo_contato_em: nulo(l.proximoContatoEm),
-    motivo_perda: nulo(l.motivoPerda), aluno_id: ref(l.alunoId),
+    motivo_perda: nulo(l.motivoPerda), aluno_id: ref(l.alunoId), segmento: nulo(l.segmento), valor_previsto_centavos: nulo(l.valorPrevistoCentavos), proposta_status: nulo(l.propostaStatus),
   }))),
   porId("interacoes_comerciais", (db, ac) => (db.interacoesComerciais ?? []).map((i) => ({
     id: i.id, academia_id: ac, lead_id: i.leadId, data: i.data, autor_id: ref(i.autorId), canal: i.canal, resumo: i.resumo,
@@ -213,6 +217,11 @@ export function montarBanco(nomeAcademia: string, t: Record<string, Linha[]>): B
       id: String(c.id), alunoId: String(c.aluno_id), valorCentavos: Number(c.valor_centavos), vencimento: String(c.vencimento),
       status: (c.status === "cancelado" ? "pendente" : c.status) as Cobranca["status"], pagoEm: txt(c.pago_em),
       metodo: (c.metodo as Cobranca["metodo"]) ?? undefined,
+    })),
+    movimentosFinanceiros: (t.movimentos_financeiros ?? []).map((m): MovimentoFinanceiro => ({
+      id: String(m.id), tipo: m.tipo as MovimentoFinanceiro["tipo"], descricao: String(m.descricao), categoria: String(m.categoria),
+      centroCusto: String(m.centro_custo), valorCentavos: Number(m.valor_centavos), competencia: String(m.competencia), vencimento: String(m.vencimento),
+      status: m.status as MovimentoFinanceiro["status"], recorrente: Boolean(m.recorrente),
     })),
     treinos: (t.treinos ?? []).map((x): Treino => ({
       id: String(x.id), alunoId: String(x.aluno_id), personalId: String(x.professor_id ?? ""), nome: String(x.nome),
@@ -309,7 +318,7 @@ export function montarBanco(nomeAcademia: string, t: Record<string, Linha[]>): B
     leads: (t.leads ?? []).map((l): Lead => ({
       id: String(l.id), nome: String(l.nome), email: txt(l.email), telefone: txt(l.telefone), origem: l.origem as Lead["origem"],
       etapa: l.etapa as Lead["etapa"], responsavelId: txt(l.responsavel_id), criadoEm: String(l.criado_em), atualizadoEm: String(l.atualizado_em),
-      proximoContatoEm: txt(l.proximo_contato_em), motivoPerda: txt(l.motivo_perda), alunoId: txt(l.aluno_id),
+      proximoContatoEm: txt(l.proximo_contato_em), motivoPerda: txt(l.motivo_perda), alunoId: txt(l.aluno_id), segmento: txt(l.segmento), valorPrevistoCentavos: num(l.valor_previsto_centavos), propostaStatus: (l.proposta_status as Lead["propostaStatus"]) ?? undefined,
     })),
     interacoesComerciais: (t.interacoes_comerciais ?? []).map((i): InteracaoComercial => ({
       id: String(i.id), leadId: String(i.lead_id), data: String(i.data), autorId: txt(i.autor_id), canal: i.canal as InteracaoComercial["canal"], resumo: String(i.resumo),

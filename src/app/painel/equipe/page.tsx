@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { MailPlus, Trash2, Users } from "lucide-react";
 import { criarClienteNavegador, supabaseConfigurado } from "@/lib/supabase/client";
+import { alterar, useBanco } from "@/lib/db";
 import { useSessao } from "@/lib/sessao";
+import { novoId } from "@/lib/datas";
+import type { Papel } from "@/lib/tipos";
 import { emailValido } from "@/lib/mascaras";
 import { Botao, CabecalhoPagina, Campo, Carregando, Cartao, Chip, Confirmacao, Etiqueta, avisar, estiloInput } from "@/components/ui";
 
@@ -25,6 +28,33 @@ type Remocao = { tipo: "membro" | "convite"; id: string; nome: string };
 
 const funcoesDe = (papeis: string[] | null, papel?: string) =>
   [...new Set((papeis?.length ? papeis : papel ? [papel] : []).map((p) => NOME_FUNCAO[p] ?? p))].join(", ");
+
+function EquipeDemo() {
+  const db = useBanco();
+  const [nome, setNome] = useState("");
+  const [papel, setPapel] = useState<Papel>("personal");
+  if (!db) return <Carregando />;
+  async function adicionar(e: React.FormEvent) {
+    e.preventDefault();
+    if (nome.trim().length < 2) return;
+    await alterar((atual) => ({ ...atual, profissionais: [...atual.profissionais, { id: novoId(), nome: nome.trim(), papel }] }));
+    setNome(""); avisar("Colaborador adicionado à demonstração");
+  }
+  async function remover(id: string) {
+    if (id === "p-dono") return;
+    await alterar((atual) => ({ ...atual, profissionais: atual.profissionais.filter((p) => p.id !== id) }));
+    avisar("Colaborador removido da demonstração");
+  }
+  const porPapel = db.profissionais.reduce<Record<string, number>>((acc, p) => ({ ...acc, [p.papel]: (acc[p.papel] ?? 0) + 1 }), {});
+  return <main className="w-full px-4 py-8 sm:px-6 lg:px-10">
+    <CabecalhoPagina titulo="Equipe" subtitulo="Dados fictícios persistidos neste navegador" voltar={{ href: "/painel/", rotulo: "Painel" }} />
+    <div className="grid gap-3 sm:grid-cols-3"><Cartao titulo="Colaboradores"><p className="text-3xl font-bold">{db.profissionais.length}</p><p className="text-sm text-zinc-500">na unidade demo</p></Cartao><Cartao titulo="Personais"><p className="text-3xl font-bold">{porPapel.personal ?? 0}</p><p className="text-sm text-zinc-500">responsáveis por treinos</p></Cartao><Cartao titulo="Papéis"><p className="text-3xl font-bold">{Object.keys(porPapel).length}</p><p className="text-sm text-zinc-500">funções ativas</p></Cartao></div>
+    <div className="mt-5 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
+      <Cartao titulo="Adicionar colaborador"><form onSubmit={adicionar} className="space-y-3"><input className={estiloInput} value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nome completo" required minLength={2} /><select className={estiloInput} value={papel} onChange={(e) => setPapel(e.target.value as Papel)}><option value="personal">Personal</option><option value="nutricionista">Nutricionista</option><option value="fisioterapeuta">Fisioterapia</option><option value="recepcao">Recepção</option></select><Botao type="submit">Adicionar</Botao></form><p className="mt-3 text-xs text-zinc-500">A alteração fica isolada no localStorage da demonstração e pode ser desfeita reiniciando a demo.</p></Cartao>
+      <Cartao titulo="Colaboradores"><ul className="divide-y divide-zinc-100">{db.profissionais.map((p) => <li key={p.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><div className="min-w-0 flex-1"><p className="font-semibold text-zinc-900">{p.nome}</p><p className="text-xs text-zinc-500">{NOME_FUNCAO[p.papel] ?? p.papel}{p.registro ? ` · ${p.registro}` : ""}</p></div>{p.id !== "p-dono" && <Botao tamanho="sm" variante="secundario" onClick={() => void remover(p.id)}>Remover</Botao>}</li>)}</ul></Cartao>
+    </div>
+  </main>;
+}
 
 export default function EquipeDaAcademia() {
   const sessao = useSessao();
@@ -51,6 +81,8 @@ export default function EquipeDaAcademia() {
   }, [academiaId]);
 
   useEffect(() => { void carregar(); }, [carregar]);
+
+  if (sessao?.papel === "demo") return <EquipeDemo />;
 
   async function convidar(e: React.FormEvent) {
     e.preventDefault();

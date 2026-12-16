@@ -49,6 +49,10 @@ function migrar(db: BancoDados): BancoDados {
     leads: db.leads ?? [], interacoesComerciais: db.interacoesComerciais ?? [], tarefasComerciais: db.tarefasComerciais ?? [],
     profissionais: db.profissionais.some((p) => p.papel === "fisioterapeuta") ? db.profissionais : [...db.profissionais, ...novo.profissionais.filter((p) => p.papel === "fisioterapeuta")],
     planos: db.planos.some((p) => p.agregador) ? db.planos : [...db.planos, ...novo.planos.filter((p) => p.agregador)],
+    movimentosFinanceiros: db.movimentosFinanceiros ?? novo.movimentosFinanceiros ?? [],
+    campanhasMarketing: db.campanhasMarketing ?? novo.campanhasMarketing ?? [],
+    automacoes: db.automacoes ?? novo.automacoes ?? [],
+    ticketsAtendimento: db.ticketsAtendimento ?? novo.ticketsAtendimento ?? [],
   };
 }
 
