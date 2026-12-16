@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Apple, Barcode, Check, CreditCard, Dumbbell, PartyPopper, QrCode, ShieldCheck, TriangleAlert } from "lucide-react";
 import { alterar, definirPerfil, useBanco } from "@/lib/db";
@@ -42,6 +43,7 @@ const REMEDIOS = ["Pressão alta", "Diabetes", "Tireoide", "Colesterol", "Ansied
 const separarLista = (t: string) => t.split(/,\s*/).filter(Boolean);
 
 export default function Matricula() {
+  const router = useRouter();
   const db = useBanco();
   const sessaoAtual = useSessao();
   const [passo, setPasso] = useState(0);
@@ -160,7 +162,7 @@ export default function Matricula() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:pb-12 sm:pt-8">
-      <div className="mb-6 flex items-center justify-between gap-3"><Link href="/" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-zinc-300 bg-white px-3.5 text-sm font-semibold text-zinc-700 transition hover:border-marca-500 hover:text-marca-700">← Voltar para o início</Link><span className="hidden text-xs font-semibold uppercase tracking-[.16em] text-zinc-400 sm:block">Matrícula digital</span></div>
+      <div className="mb-6 flex items-center justify-between gap-3"><button type="button" onClick={() => { if (window.history.length > 1) router.back(); else router.push("/"); }} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-zinc-300 bg-white px-3.5 text-sm font-semibold text-zinc-700 transition hover:border-marca-500 hover:text-marca-700">← Voltar</button><span className="hidden text-xs font-semibold uppercase tracking-[.16em] text-zinc-400 sm:block">Matrícula digital</span></div>
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Matrícula</h1>
       <p className="mt-1 text-zinc-500">{db.academia.nome} · leva cerca de 3 minutos</p>
 
