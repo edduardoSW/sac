@@ -32,7 +32,7 @@ export function CabecalhoAluno({ db, alunoId }: { db: BancoDados; alunoId: strin
             <EtiquetaRisco nivel={risco.nivel} pontuacao={risco.pontuacao} />
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            <Etiqueta>{idade(a.nascimento)} anos</Etiqueta>
+            <Etiqueta>{a.nascimento ? `${idade(a.nascimento)} anos` : "Data de nascimento pendente"}</Etiqueta>
             <Etiqueta>{OBJ[a.objetivo]}</Etiqueta>
             <Etiqueta>Plano {plano?.nome}</Etiqueta>
             {restricoes.length > 0 && <Etiqueta cor="vermelho"><TriangleAlert size={12} /> {restricoes.join(", ")}</Etiqueta>}
