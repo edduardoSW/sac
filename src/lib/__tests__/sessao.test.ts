@@ -11,6 +11,7 @@ describe("acesso por perfil", () => {
   it("mantém as contas de demonstração fora dos builds de produção", () => {
     expect(demonstracaoPermitida(false, "development")).toBe(true);
     expect(demonstracaoPermitida(false, "production")).toBe(false);
+    expect(demonstracaoPermitida(false, "production", "true")).toBe(true);
     expect(demonstracaoPermitida(true, "development")).toBe(false);
   });
   it("aluno só abre o app dele", () => {
