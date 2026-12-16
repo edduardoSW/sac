@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, Check, ClipboardSignature, Dumbbell, LogIn, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Check, ClipboardSignature, Dumbbell, HeartPulse, LogIn, MessageCircle, ShieldCheck, Sparkles, Users, WalletCards } from "lucide-react";
 
 const modules = [
   { n: "01", title: "Comando", text: "Indicadores operacionais para decidir com clareza.", icon: BarChart3 },
   { n: "02", title: "Jornada", text: "Da matrícula ao resultado, sem perder contexto.", icon: Users },
   { n: "03", title: "Performance", text: "Treinos, saúde e evolução no mesmo movimento.", icon: Dumbbell },
+  { n: "04", title: "Financeiro", text: "Receitas, despesas e inadimplência em uma visão única.", icon: WalletCards },
+  { n: "05", title: "Relacionamento", text: "CRM, atendimento e retenção para cuidar no tempo certo.", icon: MessageCircle },
+  { n: "06", title: "Saúde", text: "Personal, nutrição e fisioterapia trabalhando conectados.", icon: HeartPulse },
 ];
 const pilares = ["CRM e matrícula", "Financeiro e inadimplência", "Equipe e permissões", "Treino, saúde e evolução"];
 
