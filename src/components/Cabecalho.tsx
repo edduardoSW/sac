@@ -44,10 +44,10 @@ function areaAtual(areas: Area[], caminho: string) {
   return [...areas].sort((x, y) => y.href.length - x.href.length).find((a) => c.startsWith(a.href));
 }
 
-function Logo() {
+function Logo({ invert = false }: { invert?: boolean }) {
   return (
-    <Link href="/" aria-label="SAC, início" className="flex shrink-0 items-center gap-2.5 font-bold text-zinc-900">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-marca-700 text-base font-black text-white shadow-md shadow-marca-700/20">S</span>
+    <Link href="/" aria-label="SAC, início" className={`flex shrink-0 items-center gap-2.5 font-bold ${invert ? "text-white" : "text-zinc-900"}`}>
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E85A24] text-base font-black text-[#191919] shadow-md shadow-orange-900/20">S</span>
       <span>
         <span className="block leading-tight">SAC</span>
         <span className="block text-[10px] font-medium tracking-wide text-zinc-400">GESTÃO EM MOVIMENTO</span>
@@ -75,20 +75,20 @@ function MenuLateral({ sessao, areas, caminho, aoReiniciar, aoNavegar }: {
   const ativa = areaAtual(areas, caminho);
   const demo = sessao.papel === "demo";
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-[#191919] text-white">
       <div className="flex items-center justify-between gap-3 px-5 pb-4 pt-5">
-        <Logo />
+        <Logo invert />
         {aoNavegar && (
           <button onClick={aoNavegar} aria-label="Fechar menu" className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 hover:bg-zinc-100"><X size={20} /></button>
         )}
       </div>
 
       <div className="mx-4 flex items-center gap-3 rounded-xl border border-zinc-200/80 bg-white p-3 shadow-sm">
-        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-marca-100 text-sm font-bold text-marca-800">
+        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E85A24] text-sm font-black text-[#191919]">
           {sessao.nome.trim().charAt(0).toLocaleUpperCase("pt-BR")}
         </span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-sm font-semibold text-zinc-900">{sessao.nome}</span>
+          <span className="block truncate text-sm font-semibold text-white">{sessao.nome}</span>
           <span className="block truncate text-xs text-zinc-500">{NOME_PAPEL[sessao.papel]}{sessao.academiaNome ? ` · ${sessao.academiaNome}` : ""}</span>
         </span>
       </div>
@@ -103,7 +103,7 @@ function MenuLateral({ sessao, areas, caminho, aoReiniciar, aoNavegar }: {
               href={a.href}
               onClick={aoNavegar}
               aria-current={on ? "page" : undefined}
-              className={`group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition-colors ${on ? "bg-marca-700 font-semibold text-white shadow-md shadow-marca-700/20" : "text-zinc-600 hover:bg-white hover:text-zinc-900 hover:shadow-sm"}`}
+              className={`group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition-colors ${on ? "bg-[#E85A24] font-bold text-[#191919] shadow-md shadow-orange-900/20" : "text-zinc-400 hover:bg-white/10 hover:text-white"}`}
             >
               <a.icone size={18} aria-hidden="true" className={on ? "text-white" : "text-zinc-400 group-hover:text-marca-600"} />
               <span className="truncate">{a.rotulo}</span>
@@ -112,13 +112,13 @@ function MenuLateral({ sessao, areas, caminho, aoReiniciar, aoNavegar }: {
         })}
       </nav>
 
-      <div className="space-y-1 border-t border-zinc-200/70 p-3">
+      <div className="space-y-1 border-t border-white/10 p-3">
         {demo && (
-          <button onClick={aoReiniciar} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-zinc-600 hover:bg-white hover:text-zinc-900">
+          <button onClick={aoReiniciar} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-zinc-400 hover:bg-white/10 hover:text-white">
             <RotateCcw size={18} className="text-zinc-400" /> Reiniciar demonstração
           </button>
         )}
-        <button onClick={() => void sairDaConta()} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-zinc-600 hover:bg-rose-50 hover:text-rose-700">
+        <button onClick={() => void sairDaConta()} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-zinc-400 hover:bg-red-950/40 hover:text-white">
           <LogOut size={18} className="text-zinc-400" /> Sair
         </button>
       </div>
@@ -172,7 +172,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
                 <Link href={areas[0].href} className="flex min-h-10 items-center rounded-xl border border-zinc-200 bg-white px-3.5 text-sm font-semibold text-zinc-800 hover:bg-zinc-50">Minha área</Link>
               )}
               {sessao === null && c !== "/entrar/" && (
-                <Link href="/entrar/" className="flex min-h-10 items-center gap-1.5 rounded-xl bg-marca-700 px-3.5 text-sm font-semibold text-white shadow-sm hover:bg-marca-800">
+                <Link href="/entrar/" className="flex min-h-10 items-center gap-1.5 rounded-xl bg-[#E85A24] px-3.5 text-sm font-bold text-[#191919] shadow-sm hover:bg-[#F58A38]">
                   <LogIn size={16} /> Entrar
                 </Link>
               )}
@@ -188,7 +188,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
       {/* menu fixo à esquerda no computador */}
-      <aside aria-label="Menu" className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-zinc-200/70 bg-zinc-50/80 backdrop-blur-xl lg:block">
+      <aside aria-label="Menu" className="sticky top-0 hidden h-screen w-72 shrink-0 bg-[#191919] backdrop-blur-xl lg:block">
         <MenuLateral sessao={sessao} areas={areas} caminho={caminho} aoReiniciar={() => setConfirmar(true)} />
       </aside>
 
@@ -219,7 +219,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
       {gaveta && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button aria-label="Fechar menu" className="absolute inset-0 bg-zinc-900/30 backdrop-blur-[2px]" onClick={() => setGaveta(false)} />
-          <aside id="menu-gaveta" aria-label="Menu" className="animar-gaveta absolute inset-y-0 left-0 w-[min(20rem,88vw)] bg-zinc-50 shadow-2xl">
+          <aside id="menu-gaveta" aria-label="Menu" className="animar-gaveta absolute inset-y-0 left-0 w-[min(20rem,88vw)] bg-[#191919] shadow-2xl">
             <MenuLateral sessao={sessao} areas={areas} caminho={caminho} aoReiniciar={() => setConfirmar(true)} aoNavegar={() => setGaveta(false)} />
           </aside>
         </div>
