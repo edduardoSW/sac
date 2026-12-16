@@ -287,5 +287,17 @@ export function criarBancoDemo(hoje = new Date()): BancoDados {
       { id: novoId(), alunoId: "a6", data: d(3), divisao: "A - Corpo inteiro", sensacao: 4 as const },
       { id: novoId(), alunoId: "a5", data: d(2), divisao: "B - Costas e bíceps", sensacao: 3 as const },
     ],
+    campanhasMarketing: [
+      { id: "camp-instagram", nome: "Desafio 30 dias", canal: "instagram" as const, status: "ativa" as const, investimentoCentavos: 85000, leadsGerados: 18, conversoes: 4, criadaEm: d(25) },
+      { id: "camp-indicacao", nome: "Indique um amigo", canal: "indicacao" as const, status: "ativa" as const, investimentoCentavos: 20000, leadsGerados: 9, conversoes: 3, criadaEm: d(45) },
+    ],
+    automacoes: [
+      { id: "aut-lead", nome: "Primeiro contato em até 15 min", gatilho: "lead_novo" as const, acao: "criar_tarefa" as const, ativa: true, ultimaExecucao: d(1) },
+      { id: "aut-atraso", nome: "Régua de inadimplência", gatilho: "cobranca_atrasada" as const, acao: "enviar_whatsapp" as const, ativa: true, ultimaExecucao: d(2) },
+    ],
+    ticketsAtendimento: [
+      { id: "tic-1", assunto: "Troca de horário do treino", solicitante: "Mariana Costa", canal: "whatsapp" as const, prioridade: "media" as const, status: "aberto" as const, responsavelId: "p-rec", criadoEm: d(1), ultimaAtualizacao: d(0) },
+      { id: "tic-2", assunto: "Dúvida sobre cobrança", solicitante: "Carlos Lima", canal: "email" as const, prioridade: "alta" as const, status: "em_atendimento" as const, responsavelId: "p-rec", criadoEm: d(3), ultimaAtualizacao: d(1) },
+    ],
   };
 }

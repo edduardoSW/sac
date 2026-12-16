@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Apple, BarChart3, Building2, ClipboardSignature, Dumbbell, Landmark, LogIn, LogOut, Menu, RotateCcw, ScanLine, ShieldCheck, Smartphone, Stethoscope, Tags, Target, Users, X } from "lucide-react";
+import { Apple, BarChart3, Bot, Building2, ClipboardSignature, Dumbbell, Headphones, Landmark, LogIn, LogOut, Megaphone, Menu, RotateCcw, ScanLine, ShieldCheck, Smartphone, Stethoscope, Tags, Target, Users, X } from "lucide-react";
 import { reiniciarDemo } from "@/lib/db";
 import { ACESSO, NOME_PAPEL, PUBLICAS, sair, useSessao, type Sessao } from "@/lib/sessao";
 import { sairDoSupabase } from "@/lib/supabase/auth";
@@ -17,6 +17,9 @@ export const AREAS: Area[] = [
   { href: "/painel/crm/", rotulo: "CRM comercial", icone: Target },
   { href: "/painel/financeiro/", rotulo: "Financeiro", icone: Landmark, dono: "/painel/" },
   { href: "/painel/bi/", rotulo: "Business Intelligence", icone: BarChart3, dono: "/painel/" },
+  { href: "/painel/marketing/", rotulo: "Marketing", icone: Megaphone, dono: "/painel/" },
+  { href: "/painel/automacoes/", rotulo: "Automações", icone: Bot, dono: "/painel/" },
+  { href: "/painel/atendimento/", rotulo: "Atendimento", icone: Headphones, dono: "/painel/" },
   { href: "/painel/equipe/", rotulo: "Equipe", icone: Users, dono: "/painel/" },
   { href: "/painel/planos/", rotulo: "Planos", icone: Tags, dono: "/painel/" },
   { href: "/matricula/", rotulo: "Matrícula", icone: ClipboardSignature },

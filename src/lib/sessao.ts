@@ -13,10 +13,10 @@ export type Sessao = { papel: PapelSessao; id?: string; nome: string; academiaId
 
 /** Áreas que cada papel pode abrir. A primeira é para onde a pessoa vai ao entrar. */
 export const ACESSO: Record<PapelSessao, string[]> = {
-  demo: ["/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/matricula/", "/recepcao/", "/personal/", "/nutricionista/", "/fisioterapia/", "/aluno/"],
+  demo: ["/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/painel/marketing/", "/painel/automacoes/", "/painel/atendimento/", "/matricula/", "/recepcao/", "/personal/", "/nutricionista/", "/fisioterapia/", "/aluno/"],
   admin: ["/admin/"],
-  dono: ["/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/recepcao/", "/matricula/"],
-  recepcao: ["/recepcao/", "/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/matricula/"],
+  dono: ["/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/painel/marketing/", "/painel/automacoes/", "/painel/atendimento/", "/recepcao/", "/matricula/"],
+  recepcao: ["/recepcao/", "/painel/", "/painel/crm/", "/painel/financeiro/", "/painel/bi/", "/painel/atendimento/", "/matricula/"],
   personal: ["/personal/"],
   nutricionista: ["/nutricionista/"],
   fisioterapeuta: ["/fisioterapia/"],
